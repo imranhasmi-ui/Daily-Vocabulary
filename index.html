@@ -1,0 +1,131 @@
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daily Vocabulary</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #f4f6fb;
+      color: #1f2937;
+    }
+    header {
+      background: linear-gradient(135deg, #6366f1, #4f46e5);
+      color: white;
+      padding: 2rem 1rem;
+      text-align: center;
+    }
+    main {
+      max-width: 900px;
+      margin: 2rem auto;
+      padding: 1.5rem;
+    }
+    .card {
+      background: white;
+      border-radius: 14px;
+      padding: 1.5rem;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+      margin-bottom: 1.5rem;
+    }
+    h1, h2 {
+      margin-top: 0;
+    }
+    .word {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #4f46e5;
+    }
+    .meaning {
+      margin: 0.5rem 0;
+      font-size: 1.1rem;
+    }
+    .example {
+      font-style: italic;
+      color: #4b5563;
+    }
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: #6b7280;
+      font-size: 0.9rem;
+    }
+    button {
+      background: #4f46e5;
+      color: white;
+      border: none;
+      padding: 0.6rem 1.2rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+    button:hover {
+      background: #4338ca;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>📘 Daily Vocabulary</h1>
+    <p>Learn one new English word every day</p>
+  </header>
+
+  <main>
+    <div class="card">
+      <h2>Today's Word</h2>
+      <div class="word" id="word"></div>
+      <div class="meaning" id="meaning"></div>
+      <div class="example" id="example"></div>
+    </div>
+
+    <div class="card">
+      <h2>Why Daily Vocabulary?</h2>
+      <p>
+        Improving your vocabulary daily helps you speak, write, and understand English better.
+        Small steps every day lead to big results 📈
+      </p>
+      <button onclick="nextWord()">Show Another Word</button>
+    </div>
+  </main>
+
+  <script>
+    const words = [
+      {
+        word: "Resilient",
+        meaning: "Meaning: able to recover quickly from difficulties",
+        example: "Example: She remained resilient despite many challenges."
+      },
+      {
+        word: "Curious",
+        meaning: "Meaning: eager to know or learn something",
+        example: "Example: The child was curious about how things work."
+      },
+      {
+        word: "Grateful",
+        meaning: "Meaning: feeling thankful",
+        example: "Example: I am grateful for your help."
+      }
+    ];
+
+    let index = new Date().getDate() % words.length;
+
+    function showWord() {
+      document.getElementById("word").innerText = words[index].word;
+      document.getElementById("meaning").innerText = words[index].meaning;
+      document.getElementById("example").innerText = words[index].example;
+    }
+
+    function nextWord() {
+      index = (index + 1) % words.length;
+      showWord();
+    }
+
+    showWord();
+  </script>
+
+  <footer>
+    © 2026 Daily Vocabulary • Made with ❤️
+  </footer>
+</body>
+</html>
